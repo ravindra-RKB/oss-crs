@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Command-line demo runner for the crs-resource-oracle PoC."""
+"""Command-line demo runner for the crs-resource-oracle POC."""
 
 from __future__ import annotations
 
@@ -113,7 +113,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Build the CLI argument parser."""
     parser = argparse.ArgumentParser(
         prog="crs-resource-oracle",
-        description="PoC CLI for crs-resource-oracle static sink scanning and dynamic oracles.",
+        description="POC CLI for crs-resource-oracle static sink scanning and dynamic oracles.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

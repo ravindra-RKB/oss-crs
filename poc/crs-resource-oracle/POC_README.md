@@ -1,6 +1,6 @@
-# crs-resource-oracle PoC Walkthrough
+# crs-resource-oracle POC Walkthrough
 
-This directory contains the runnable Proof-of-Concept (PoC) for **crs-resource-oracle**, demonstrating how an OSS-CRS bug-finding and auditing CRS detects non-crash resource exhaustion (CWE-789 / CWE-400) and path traversal (CWE-22) in C/C++ parsers and emits validated SARIF 2.1.0 reports via `libCRS`.
+This directory contains the runnable Proof-of-Concept (POC) for **crs-resource-oracle**, demonstrating how an OSS-CRS bug-finding and auditing CRS detects non-crash resource exhaustion (CWE-789 / CWE-400) and path traversal (CWE-22) in C/C++ parsers and emits validated SARIF 2.1.0 reports via `libCRS`.
 
 ## Layout
 
@@ -16,7 +16,7 @@ This directory contains the runnable Proof-of-Concept (PoC) for **crs-resource-o
 
 Run from the repository root (`OSS-CRS/`):
 
-1. Run the PoC test suite:
+1. Run the POC test suite:
 
 ```powershell
 python -m pytest -o pythonpath=libCRS -v poc/crs-resource-oracle/tests/

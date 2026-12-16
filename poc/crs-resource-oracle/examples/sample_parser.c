@@ -1,4 +1,4 @@
-/* Sample C parser fixture for crs-resource-oracle PoC demonstration.
+/* Sample C parser fixture for crs-resource-oracle POC demonstration.
  * Contains intentional non-crash resource exhaustion (CWE-789) and
  * path traversal (CWE-22) sinks alongside a safe bounded helper.
  */

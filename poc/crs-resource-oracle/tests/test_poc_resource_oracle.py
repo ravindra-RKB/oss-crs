@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Verification tests for the crs-resource-oracle PoC."""
+"""Verification tests for the crs-resource-oracle POC."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from src.static_sink_scanner import (  # noqa: E402
 
 
 def test_poc_crs_yaml_validates_against_oss_crs_schema() -> None:
-    """The PoC crs.yaml must parse cleanly with oss_crs.src.config.crs.CRSConfig."""
+    """The POC crs.yaml must parse cleanly with oss_crs.src.config.crs.CRSConfig."""
     config = CRSConfig.from_yaml_file(POC_ROOT / "oss-crs" / "crs.yaml")
     assert config.name == "crs-resource-oracle"
     assert CRSType.BUG_FINDING in config.type

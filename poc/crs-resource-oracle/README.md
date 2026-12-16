@@ -1,4 +1,4 @@
-# crs-resource-oracle (LFX Mentorship PoC)
+# crs-resource-oracle (LFX Mentorship POC)
 
 Prototype CRS targeting non-crash security vulnerabilities in C/C++ parsers and network services:
 - **Unbounded allocations & algorithmic complexity DoS** (CWE-789 / CWE-400)
