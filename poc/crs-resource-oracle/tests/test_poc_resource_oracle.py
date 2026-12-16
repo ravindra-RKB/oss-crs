@@ -13,6 +13,7 @@ POC_ROOT = Path(__file__).resolve().parents[1]
 if str(POC_ROOT) not in sys.path:
     sys.path.insert(0, str(POC_ROOT))
 
+from src.cli import main as cli_main  # noqa: E402
 from src.oracle_harness import run_with_oracles  # noqa: E402
 from src.static_sink_scanner import (  # noqa: E402
     scan_directory,
@@ -132,3 +133,27 @@ def test_oracle_harness_detects_clean_timeout_and_path_traversal(
     )
     assert traversal_verdict.violated is True
     assert traversal_verdict.oracle_kind == "path_traversal"
+
+
+def test_cli_demo_commands_against_examples(tmp_path: Path, capsys) -> None:
+    """CLI validate, scan, and oracle commands execute cleanly end-to-end."""
+    assert cli_main(["validate"]) == 0
+    out_val = capsys.readouterr().out
+    assert "Valid CRSConfig: name=crs-resource-oracle" in out_val
+
+    sarif_out = tmp_path / "examples.sarif.json"
+    assert (
+        cli_main(["scan", str(POC_ROOT / "examples"), "--sarif-out", str(sarif_out)])
+        == 0
+    )
+    out_scan = capsys.readouterr().out
+    assert "Findings: 2 | SARIF 2.1.0 validation errors: 0" in out_scan
+    assert "[CWE-789]" in out_scan
+    assert "[CWE-22]" in out_scan
+    assert sarif_out.is_file()
+
+    assert cli_main(["oracle", "--scenario", "all"]) == 0
+    out_oracle = capsys.readouterr().out
+    assert "[oracle:clean] status=CLEAN" in out_oracle
+    assert "[oracle:timeout] status=VIOLATION kind=timeout_dos" in out_oracle
+    assert "[oracle:traversal] status=VIOLATION kind=path_traversal" in out_oracle
